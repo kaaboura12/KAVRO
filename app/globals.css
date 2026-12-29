@@ -1,26 +1,234 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Official KAVRO Brand Colors */
+  --color-kavro-black: #171717;
+  --color-kavro-burgundy: #641d35;
+  --color-kavro-navy: #101d35;
+  --color-kavro-offwhite: #f1eee8;
+
+  /* Semantic Surface & Accent Tokens */
+  --color-primary: #641d35;
+  --color-on-primary: #f1eee8;
+  --color-primary-hover: #782d44;
+  --color-secondary: #101d35;
+  --color-on-secondary: #f1eee8;
+  --color-surface: #171717;
+  --color-on-surface: #f1eee8;
+  --color-surface-container-low: #1c1b1b;
+  --color-surface-container: #222121;
+  --color-surface-container-high: #2b2a2a;
+  --color-on-surface-variant: #b8b3ac;
+  --color-outline: #474746;
+  --color-outline-variant: #2e2d2c;
+  --color-inverse-surface: #f1eee8;
+  --color-inverse-on-surface: #171717;
+  --color-success: #165125;
+  --color-on-success: #f1eee8;
+  --color-warning: #8f5a00;
+  --color-on-warning: #f1eee8;
+  --color-error: #ba1a1a;
+  --color-on-error: #f1eee8;
+
+  /* Typography Families */
+  --font-display: var(--font-wix-madefor-display), "Wix Madefor Display", sans-serif;
+  --font-headline: var(--font-wix-madefor-display), "Wix Madefor Display", sans-serif;
+  --font-title: var(--font-radio-canada-big), "Radio Canada Big", sans-serif;
+  --font-body: var(--font-radio-canada-big), "Radio Canada Big", sans-serif;
+  --font-label: var(--font-radio-canada-big), "Radio Canada Big", sans-serif;
+  --font-mono: var(--font-spline-sans-mono), "Spline Sans Mono", monospace;
+
+  /* Spacing Rhythm */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 48px;
+  --spacing-section-lg: 80px;
+  --spacing-page-margin: 24px;
+
+  /* Architectural Corner Radii */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Motion Curves & Durations */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Custom Type Scale Utilities matching KAVRO Design System */
+@layer utilities {
+  .text-display-xl {
+    font-size: 4rem;
+    line-height: 4.25rem;
+    letter-spacing: -1.5px;
+    font-weight: 800;
+  }
+  .text-display-xl-mobile {
+    font-size: 2rem;
+    line-height: 2.25rem;
+    letter-spacing: -0.75px;
+    font-weight: 800;
+  }
+  .text-display-lg {
+    font-size: 3rem;
+    line-height: 3.25rem;
+    letter-spacing: -1px;
+    font-weight: 700;
+  }
+  .text-display-lg-mobile {
+    font-size: 1.875rem;
+    line-height: 2.125rem;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+  }
+  .text-headline-lg {
+    font-size: 2.25rem;
+    line-height: 2.625rem;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+  }
+  .text-headline-lg-mobile {
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    letter-spacing: -0.25px;
+    font-weight: 700;
+  }
+  .text-headline-md {
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    letter-spacing: -0.25px;
+    font-weight: 600;
+  }
+  .text-title-lg {
+    font-size: 1.25rem;
+    line-height: 1.625rem;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-title-md {
+    font-size: 1rem;
+    line-height: 1.375rem;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 0.9375rem;
+    line-height: 1.5rem;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.1px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 0.875rem;
+    line-height: 1rem;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+  }
+  .text-label-md {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+  }
+  .text-label-sm {
+    font-size: 0.75rem;
+    line-height: 0.875rem;
+    letter-spacing: 0.8px;
+    font-weight: 500;
+  }
+  .text-mono-md {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0px;
+    font-weight: 500;
   }
 }
 
+html {
+  background-color: #171717;
+  color: #f1eee8;
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #171717;
+  color: #f1eee8;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Remove default disclosure marker in WebKit */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Seamless infinite announcement ticker */
+@keyframes kavro-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes kavro-marquee-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-kavro-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: kavro-marquee 28s linear infinite;
+}
+
+[dir="rtl"] .animate-kavro-marquee {
+  animation-name: kavro-marquee-rtl;
+}
+
+.marquee-container:hover .animate-kavro-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kavro-marquee {
+    animation: none;
+    transform: none;
+  }
 }
